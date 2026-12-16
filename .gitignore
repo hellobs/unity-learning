@@ -46,3 +46,7 @@ crashlytics-build.properties
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Visual Studio IDE cache
+.vs/
+
