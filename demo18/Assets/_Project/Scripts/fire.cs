@@ -45,6 +45,7 @@ public class fire : MonoBehaviour {
                 bomer.GetComponent<AudioSource>().Play();
                 GameObject exp = Instantiate(ExplosionPrefab, bomer.transform.position, bomer.transform.rotation);
 			}
+			Destroy(bomer, 2f);
 		}
 	}
 }
