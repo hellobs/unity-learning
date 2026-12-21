@@ -14,7 +14,19 @@ public class fire : MonoBehaviour {
 	void Update () {
 		if (Input.GetMouseButtonUp(0) == true)
 		{
-			bomer.GetComponent<Rigidbody>().AddForce(0,0,1000f);
+			Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+			RaycastHit hit;
+			Vector3 targetPoint;
+			if (Physics.Raycast(ray,out hit) == true)
+			{
+				targetPoint = hit.point;
+			}
+			else
+			{
+				targetPoint = new Vector3(0, 0, 0);
+			}
+			Vector3 fireDirec = targetPoint - bomer.transform.position;
+			bomer.GetComponent<Rigidbody>().AddForce(fireDirec.normalized*1000f);
 		}
 		
 	}
