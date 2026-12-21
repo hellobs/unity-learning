@@ -6,6 +6,7 @@ public class fire : MonoBehaviour {
 
 	public GameObject bomer;
 	public GameObject ExplosionPrefab;
+	public GameObject WildFirePrefab;
 	// Use this for initialization
 	void Start () {
 		
@@ -26,7 +27,11 @@ public class fire : MonoBehaviour {
 			{
 				targetPoint = new Vector3(0, 0, 0);
 			}
-			
+			if (WildFirePrefab != null)
+			{
+                GameObject wild = Instantiate(WildFirePrefab, bomer.transform.position, bomer.transform.rotation);
+                wild.transform.parent = bomer.transform;
+            }
 			Vector3 fireDirec = targetPoint - bomer.transform.position;
 			bomer.GetComponent<Rigidbody>().AddForce(fireDirec.normalized*1000f);
 		}
