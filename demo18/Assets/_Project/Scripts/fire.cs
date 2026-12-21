@@ -5,6 +5,7 @@ using UnityEngine;
 public class fire : MonoBehaviour {
 
 	public GameObject bomer;
+	public GameObject ExplosionPrefab;
 	// Use this for initialization
 	void Start () {
 		
@@ -25,9 +26,20 @@ public class fire : MonoBehaviour {
 			{
 				targetPoint = new Vector3(0, 0, 0);
 			}
+			
 			Vector3 fireDirec = targetPoint - bomer.transform.position;
 			bomer.GetComponent<Rigidbody>().AddForce(fireDirec.normalized*1000f);
 		}
-		
+	}
+	void OnCollisionEnter(Collision collision)
+	{
+		if (collision.collider.gameObject.name.Contains("Cube")==true)
+		{
+			if (ExplosionPrefab != null)
+			{
+                bomer.GetComponent<AudioSource>().Play();
+                GameObject exp = Instantiate(ExplosionPrefab, bomer.transform.position, bomer.transform.rotation);
+			}
+		}
 	}
 }
