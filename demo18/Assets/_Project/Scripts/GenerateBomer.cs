@@ -1,16 +1,30 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GenerateBomer : MonoBehaviour {
 	public GameObject bomberPrefab;
 	public Transform player;
 	public GameObject camera;
 	public GameObject WallPrefab;
+    public GameObject PopMenu;
+    public bool ispopmenu = false;
 	public bool ismiaozhun = true;
 	// Use this for initialization
 	void Start () {
 		GenerateWall();
+	}
+	public void ReLoad()
+	{
+		Time.timeScale = 1;
+		SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+	}
+	public void Quit()
+	{
+		EditorApplication.Exit(0);
+		Application.Quit();
 	}
 	void GenerateWall()
 	{
@@ -58,6 +72,20 @@ public class GenerateBomer : MonoBehaviour {
 			else
 			{
                 camera.GetComponent<Camera>().fieldOfView = 60f;
+            }
+		}
+		if (Input.GetKeyUp(KeyCode.Escape) == true)
+		{
+			ispopmenu = !ispopmenu;
+			if (ispopmenu == true)
+			{
+				PopMenu.SetActive(true);
+				Time.timeScale = 0;
+			}
+			else
+			{
+                PopMenu.SetActive(false);
+				Time.timeScale = 1;
             }
 		}
 	}
