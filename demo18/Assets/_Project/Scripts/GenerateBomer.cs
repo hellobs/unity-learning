@@ -20,11 +20,12 @@ public class GenerateBomer : MonoBehaviour {
 	{
 		Time.timeScale = 1;
 		SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-	}
+        DynamicGI.UpdateEnvironment();
+    }
 	public void Quit()
 	{
 		EditorApplication.Exit(0);
-		Application.Quit();
+		//Application.Quit();
 	}
 	void GenerateWall()
 	{
