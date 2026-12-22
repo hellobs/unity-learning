@@ -1,15 +1,17 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class fire : MonoBehaviour {
 
 	public GameObject bomer;
 	public GameObject ExplosionPrefab;
 	public GameObject WildFirePrefab;
+	public Text txtScore;
 	// Use this for initialization
 	void Start () {
-		
+		txtScore = GameObject.Find("ScorePanel").GetComponent<Text>();
 	}
 	
 	// Update is called once per frame
@@ -45,6 +47,8 @@ public class fire : MonoBehaviour {
                 bomer.GetComponent<AudioSource>().Play();
                 GameObject exp = Instantiate(ExplosionPrefab, bomer.transform.position, bomer.transform.rotation);
 			}
+			GlobalData.score++;
+			txtScore.text = "得分: " + GlobalData.score.ToString();
 			Destroy(bomer, 2f);
 		}
 	}

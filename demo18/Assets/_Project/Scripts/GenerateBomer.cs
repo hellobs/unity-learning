@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -14,14 +14,27 @@ public class GenerateBomer : MonoBehaviour {
 	}
 	void GenerateWall()
 	{
+		Terrain terrain = Terrain.activeTerrain;
+		Vector3 forward = player.transform.forward;
+		forward.y = 0;
+		forward.Normalize();
+		Vector3 left = -player.transform.right;
+		left.y = 0;
+		left.Normalize();
 		for (int i = 0; i < 10; i++)
 		{
-			float x = Random.Range(-80f, -180f);
-			float z = Random.Range(-180f,-270f);
-			Vector3 pos = new Vector3(x, 0, z);
+			int col = i % 5;
+			int row = i / 5;
+			float lateral = -8f + col * 8f + Random.Range(-1f, 1f);
+			float distance = 18f + row * 14f + Random.Range(-1f, 1f);
+			Vector3 pos = player.transform.position + left * lateral + forward * distance;
+			if (terrain != null)
+			{
+				pos.y = terrain.SampleHeight(pos) + terrain.transform.position.y;
+			}
 			float rotY = Random.Range(0, 360f);
 			Quaternion rot = Quaternion.Euler(0, rotY, 0);
-			GameObject newWall = Instantiate(WallPrefab, player.transform.position + pos, rot);
+			GameObject newWall = Instantiate(WallPrefab, pos, rot);
 		}
 	}
 	// Update is called once per frame
