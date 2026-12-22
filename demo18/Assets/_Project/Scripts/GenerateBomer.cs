@@ -5,6 +5,8 @@ using UnityEngine;
 public class GenerateBomer : MonoBehaviour {
 	public GameObject bomberPrefab;
 	public Transform player;
+	public GameObject camera;
+	public bool ismiaozhun = true;
 	// Use this for initialization
 	void Start () {
 		
@@ -19,6 +21,18 @@ public class GenerateBomer : MonoBehaviour {
 				GameObject bomer_new = Instantiate(bomberPrefab, player.transform.position + player.transform.forward * 2, player.transform.rotation);
 				bomer_new.name = "Bullet";
 			}
+		}
+		if (Input.GetKeyUp(KeyCode.F) == true)
+		{
+			ismiaozhun = !ismiaozhun;
+			if (ismiaozhun == true)
+			{
+				camera.GetComponent<Camera>().fieldOfView = 15f;
+			}
+			else
+			{
+                camera.GetComponent<Camera>().fieldOfView = 60f;
+            }
 		}
 	}
 }
